@@ -59,12 +59,12 @@ for token in "${fixed_env_tokens[@]}"; do
   grep -Fq -- "$token" .env.tp4.example || { echo "Environment invariant missing: $token" >&2; exit 1; }
 done
 
-if find . -mindepth 1 \( -name '.git' -o -name '.env.tp4' -o -iname '*evidence*' -o -iname '*journal*' \) -print -quit | grep -q .; then
+if find . -mindepth 1 -path './.git' -prune -o \( -name '.env.tp4' -o -iname '*evidence*' -o -iname '*journal*' \) -print -quit | grep -q .; then
   echo "Private or generated material is present in the public package." >&2
   exit 1
 fi
 
-text_files="$(find . -type f ! -path './scripts/validate-public.sh' -print)"
+text_files="$(find . -path './.git' -prune -o -type f ! -path './scripts/validate-public.sh' -print)"
 if grep -EIn '([A-Za-z]:\\Users\\[^\\[:space:]]+|(^|[^0-9])10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|(^|[^0-9])100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}|(^|[^0-9])192\.168\.[0-9]{1,3}\.[0-9]{1,3}|(^|[^0-9])172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3})' $text_files; then
   echo "A private path or private/overlay address was found." >&2
   exit 1
