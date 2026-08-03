@@ -178,7 +178,8 @@ REQUEST_TIMEOUT=300 ./scripts/benchmark-0731.sh
 ```
 
 For timing data, use the streaming benchmark. It records first-token latency
-(TTFT), effective prefill throughput, decode throughput, and total request time.
+(TTFT), effective prefill throughput, per-stream decode throughput, and total
+request time.
 The effective prefill value is `prompt_tokens / TTFT`, so it includes any queueing
 before prefill begins. With concurrency greater than one, the script prints one
 row per request and a median row:
@@ -200,16 +201,17 @@ nodes and the pinned 512K profile after jumbo-MTU RoCE tuning. No input exceeded
 128,000 tokens. The serving stack was healthy and all requests returned HTTP 200.
 Results are specific to this hardware and fabric configuration:
 
-| Prompt target | Actual prompt tokens | Concurrency | Completion tokens | TTFT (s) | Effective prefill (tok/s) | Decode (tok/s) | Total (s) |
+| Prompt target | Actual prompt tokens | Concurrency | Completion tokens | TTFT (s) | Effective prefill (tok/s) | Decode / stream (tok/s) | Total (s) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 8,192 | 5,488 | 1 | 128 | 3.30 | 1,661.54 | 135.98 | 4.24 |
 | 32,768 | 21,872 | 1 | 128 | 15.01 | 1,456.95 | 98.30 | 16.31 |
 | 128,000 | 85,360 | 6 | 128 | 37.41 | 2,281.78 | 71.22 | 39.21 |
 
-The 128,000-token row reports the median across six concurrent requests. The
-exact published Hugging Face model-ID default was used for this run and each
-request generated the full 128-token minimum. Results vary with cache
-resolution, fabric tuning, and node load.
+The 128,000-token row reports the median across six concurrent requests. TTFT,
+prefill, decode, and total values are per-request metrics; aggregate throughput
+is not reported in this table. The exact published Hugging Face model-ID default
+was used for this run and each request generated the full 128-token minimum.
+Results vary with cache resolution, fabric tuning, and node load.
 
 ## Exact four-node status and stop
 

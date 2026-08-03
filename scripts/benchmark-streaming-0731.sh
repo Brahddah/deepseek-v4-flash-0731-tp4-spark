@@ -152,7 +152,7 @@ print(
 )
 print(
     "| Request | Prompt tokens | Completion tokens | TTFT (s) | "
-    "Effective prefill (tok/s) | Decode (tok/s) | Total (s) |"
+    "Effective prefill (tok/s) | Decode / stream (tok/s) | Total (s) |"
 )
 print("| ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
 for result in results:
