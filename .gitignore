@@ -1,0 +1,5 @@
+.env.tp4
+*.log
+benchmark-results/
+__pycache__/
+.DS_Store
